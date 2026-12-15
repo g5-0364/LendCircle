@@ -1,0 +1,51 @@
+erDiagram
+    USERS ||--o| WALLETS : "has"
+    USERS ||--o{ LOANS : "lends (as lender)"
+    USERS ||--o{ LOANS : "borrows (as borrower)"
+    USERS ||--o{ TRANSACTIONS : "sends"
+    USERS ||--o{ TRANSACTIONS : "receives"
+    USERS ||--o{ FRAUD_ALERTS : "flagged in"
+    LOANS ||--o{ TRANSACTIONS : "generates"
+
+    USERS {
+        int user_id PK
+        varchar name
+        varchar email
+        varchar password_hash
+        timestamp created_at
+    }
+
+    WALLETS {
+        int wallet_id PK
+        int user_id FK
+        decimal balance
+        timestamp updated_at
+    }
+
+    LOANS {
+        int loan_id PK
+        int lender_id FK
+        int borrower_id FK
+        decimal amount
+        varchar status
+        date created_at
+        date due_date
+    }
+
+    TRANSACTIONS {
+        int txn_id PK
+        int loan_id FK
+        int from_user FK
+        int to_user FK
+        decimal amount
+        varchar txn_type
+        timestamp txn_time
+    }
+
+    FRAUD_ALERTS {
+        int alert_id PK
+        int user_id FK
+        varchar reason
+        varchar related_loan_ids
+        timestamp detected_at
+    }
